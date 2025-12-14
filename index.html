@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <title>{{ pagetitle }}</title>
+</head>
+<body>
+
+<h1 class="title">✅ My To Do List</h1>
+
+<!-- فورم الإضافة -->
+<form method="POST" class="kk">
+    <input type="text" name="skill" placeholder="✍️ Write here..." required>
+    <br><br>
+    <button type="submit">➕ Add</button>
+</form>
+
+<!-- عرض المهام -->
+<div class="kk">
+    <h2>📌 Your Tasks</h2>
+
+    <!-- زر مسح الكل -->
+    <a href="/clear" class="clear-btn">🗑️ Clear All</a>
+
+    {% for task in all_tasks %}
+        <p>
+            {% if task.done %}
+                ✅ <s>{{ task.text }}</s>
+            {% else %}
+                {{ task.text }}
+            {% endif %}
+            <a href="/toggle/{{ loop.index0 }}" class="check-btn">✔️</a>
+            <a href="/delete/{{ loop.index0 }}" class="trash">🗑️</a>
+        </p>
+    {% endfor %}
+</div>
+
+</body>
+</html>
